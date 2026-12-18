@@ -1,0 +1,107 @@
+[
+  {
+    "id": "wall",
+    "page": 1,
+    "object": 31,
+    "median": "#EEEEE3",
+    "file": "wall.jpg"
+  },
+  {
+    "id": "ceiling",
+    "page": 1,
+    "object": 32,
+    "median": "#F1F1F1",
+    "file": "ceiling.jpg"
+  },
+  {
+    "id": "trim",
+    "page": 1,
+    "object": 34,
+    "median": "#F4F3EE",
+    "file": "trim.jpg"
+  },
+  {
+    "id": "floor",
+    "page": 2,
+    "object": 41,
+    "median": "#D1CCC0",
+    "file": "floor.jpg"
+  },
+  {
+    "id": "foyer",
+    "page": 2,
+    "object": 42,
+    "median": "#EFEEEB",
+    "file": "foyer.jpg"
+  },
+  {
+    "id": "feature",
+    "page": 2,
+    "object": 38,
+    "median": "#F0EBE5",
+    "file": "feature.jpg"
+  },
+  {
+    "id": "splash",
+    "page": 2,
+    "object": 44,
+    "median": "#ECEAE8",
+    "file": "splash.jpg"
+  },
+  {
+    "id": "shower",
+    "page": 2,
+    "object": 50,
+    "median": "#DFDED9",
+    "file": "shower.jpg"
+  },
+  {
+    "id": "bathFloor",
+    "page": 2,
+    "object": 391,
+    "median": "#E7E4DD",
+    "file": "bathFloor.jpg"
+  },
+  {
+    "id": "bath",
+    "page": 3,
+    "object": 51,
+    "median": "#E2E0DB",
+    "file": "bath.jpg"
+  },
+  {
+    "id": "balcony",
+    "page": 3,
+    "object": 234,
+    "median": "#ECE7E1",
+    "file": "balcony.jpg"
+  },
+  {
+    "id": "worktop",
+    "page": 4,
+    "object": 68,
+    "median": "#EDEAE3",
+    "file": "worktop.jpg"
+  },
+  {
+    "id": "frontDoor",
+    "page": 5,
+    "object": 249,
+    "median": "#474747",
+    "file": "frontDoor.png"
+  },
+  {
+    "id": "shelves",
+    "page": 7,
+    "object": 86,
+    "median": "#F1F0E6",
+    "file": "shelves.png"
+  },
+  {
+    "id": "cabinets",
+    "page": 8,
+    "object": 92,
+    "median": "#F6F5EE",
+    "file": "cabinets.png"
+  }
+]

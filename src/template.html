@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f5">
+<title>도안 푸르지오 디아델 · 84B 가구 배치</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<div id="home" data-mode="model" data-panel="catalog">
+  <header class="header">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 42" aria-hidden="true">
+        <path d="M3 13.5 19.8 3.6 37 13.5v17.1l-8 4.7V18.2l-9.2-5.3-9 5.3v17.1L3 30.6Z" fill="currentColor"/>
+        <path d="m13.8 19.9 6.1-3.6 6.2 3.6V37l-6.2 3.5-6.1-3.5Z" fill="#92aa92"/>
+        <path d="M20 16.3v24.1l6.1-3.5V19.8Z" fill="#567665"/>
+      </svg>
+      <div><h1>도안 푸르지오 디아델</h1><p>84B <i></i> 84.95㎡ <i></i> 발코니 확장형</p></div>
+    </div>
+    <nav class="modes" aria-label="보기 방식">
+      <button data-mode="model" aria-pressed="true"><i data-icon="Box"></i>3D<span> 보기</span></button>
+      <button data-mode="plan" aria-pressed="false"><i data-icon="PanelsTopLeft"></i>평면도</button>
+      <button data-mode="inside" aria-pressed="false"><i data-icon="Eye"></i>실내<span> 시점</span></button>
+    </nav>
+    <div class="file-actions">
+      <div class="history">
+        <button id="undo" class="square" title="실행 취소 (⌘ Z)" aria-label="실행 취소" disabled><i data-icon="Undo2"></i></button>
+        <button id="redo" class="square" title="다시 실행 (⇧ ⌘ Z)" aria-label="다시 실행" disabled><i data-icon="Redo2"></i></button>
+      </div>
+      <button id="library" class="text-btn" title="도면과 마감 자료실" aria-label="자료실"><i data-icon="BookOpen"></i><span>자료실</span></button>
+      <div class="float">
+        <button id="save" class="primary" data-pop="save-menu" aria-expanded="false" aria-label="저장 메뉴"><i data-icon="Download"></i>저장 <i data-icon="ChevronDown"></i></button>
+        <div class="popup" id="save-menu" hidden>
+          <p class="autosave"><i data-icon="CloudCheck"></i><span id="status">이 기기에 자동 저장됨</span></p>
+          <button id="capture"><i data-icon="FileImage"></i>화면 이미지 저장 <small>PNG</small></button>
+          <button id="export"><i data-icon="FileJson"></i>배치 파일 저장 <small>JSON</small></button>
+          <button id="import"><i data-icon="FolderOpen"></i>배치 불러오기</button>
+          <hr>
+          <button id="reset"><i data-icon="RefreshCcw"></i>듄 1800 밀착 <small>기본 배치</small></button>
+          <button id="round"><i data-icon="CookingPot"></i>4인 원형 식탁 <small>비교 예시</small></button>
+          <button id="alternate"><i data-icon="Sofa"></i>6인 식탁과 긴 소파 <small>비교 예시</small></button>
+          <button id="example-dune1800"><i data-icon="CookingPot"></i>듄 월넛 1800 <small>간격 630 mm</small></button>
+          <button id="example-dune2000"><i data-icon="CookingPot"></i>듄 월넛 2000 <small>간격 630 mm</small></button>
+          <button id="clear"><i data-icon="Eraser"></i>가구 모두 비우기</button>
+          <input id="upload" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="stage" aria-label="가구 배치 공간">
+      <canvas id="scene" tabindex="0" aria-label="가구를 선택하고 드래그해서 배치하는 3D 공간"></canvas>
+      <div id="overlay" aria-hidden="true">
+        <svg id="lines" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="tags"></div>
+        <div id="bubble" hidden></div>
+      </div>
+      <div class="stage-top">
+        <div class="float">
+          <button class="glass" data-pop="room-menu" aria-expanded="false" id="room"><i data-icon="Layers"></i><span>집 전체</span><i data-icon="ChevronDown"></i></button>
+          <div id="room-menu" class="popup" hidden></div>
+        </div>
+        <div class="top-right">
+          <div class="float">
+            <button id="time" class="glass" data-pop="time-menu" aria-expanded="false" aria-label="남서향 채광 설정"><i data-icon="Sun"></i><span id="orientation">남서향</span><b>14:30</b><i data-icon="ChevronDown"></i></button>
+            <div class="popup" id="time-menu" hidden>
+              <div class="row"><strong>남서향 채광</strong><b id="clock">14:30</b></div>
+              <div class="light-sky"><span>06</span><span>12</span><span>18</span><span>21시</span></div>
+              <input type="range" aria-label="채광 시각" min="6" max="21" step="0.25" value="14.5" id="hour">
+              <div class="presets"><button data-hour="9">아침</button><button data-hour="12">정오</button><button data-hour="16">오후</button><button data-hour="20">저녁</button></div>
+              <label class="row date">기준일<input type="date" id="date" min="2000-01-01" max="2100-12-31" value="2027-09-15"></label>
+              <p class="footnote">대전 도안 · 한국 시각 · 거실 창 225° 기준<br>주변 건물의 그늘과 실제 날씨는 제외했습니다.</p>
+            </div>
+          </div>
+          <button id="expand" class="glass square" title="넓게 보기" aria-label="넓게 보기"><i data-icon="Maximize"></i></button>
+        </div>
+      </div>
+      <div id="compass" title="거실 창은 남서향입니다.">
+        <svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="31" stroke="currentColor" stroke-opacity=".28" fill="none"/>
+        <path d="M34 3v4M34 61v4M3 34h4M61 34h4" stroke="currentColor"/>
+        <g id="north"><path d="M34 20 40 45 34 40 28 45Z" fill="#2e5147"/><path d="M34 20 40 45 34 40Z" fill="#769184"/>
+        <text x="34" y="16.3" text-anchor="middle" font-size="10" font-weight="750" fill="currentColor">N</text></g></svg>
+      </div>
+      <div id="tool-wrap">
+        <div id="tools" class="glass">
+          <button class="square active" data-tool="orbit" title="시점 회전" aria-label="시점 회전"><i data-icon="Orbit"></i></button>
+          <button class="square" data-tool="pan" title="화면 이동" aria-label="화면 이동"><i data-icon="Hand"></i></button>
+          <button class="square" data-tool="measure" title="거리 재기" aria-label="거리 재기"><i data-icon="Ruler"></i></button>
+          <em></em>
+          <button class="square" id="labels" title="공간명과 치수" aria-label="공간명과 치수"><i data-icon="Tags"></i></button>
+          <button class="square" id="walls" title="벽 낮추기" aria-label="벽 낮추기"><i data-icon="PanelTop"></i></button>
+          <button class="square" id="flip" title="평면 좌우 반전" aria-label="평면 좌우 반전"><i data-icon="FlipHorizontal2"></i></button>
+        </div>
+        <div id="hint">가구를 끌어 옮기고, 빈 곳을 드래그해 회전하세요.</div>
+      </div>
+      <div class="zoom glass">
+        <button id="plus" class="square" title="확대" aria-label="확대"><i data-icon="Plus"></i></button>
+        <output id="scale">100%</output>
+        <button id="minus" class="square" title="축소" aria-label="축소"><i data-icon="Minus"></i></button>
+        <hr>
+        <button id="fit" class="square" title="전체 맞춤" aria-label="전체 맞춤"><i data-icon="Scan"></i></button>
+      </div>
+      <div class="inside-ui">
+        <div class="walk glass">
+          <button class="square" data-walk="left" aria-label="왼쪽"><i data-icon="ArrowLeft"></i></button>
+          <button class="square" data-walk="front" aria-label="앞으로"><i data-icon="ArrowUp"></i></button>
+          <button class="square" data-walk="back" aria-label="뒤로"><i data-icon="ArrowDown"></i></button>
+          <button class="square" data-walk="right" aria-label="오른쪽"><i data-icon="ArrowRight"></i></button>
+          <em></em><button class="square" id="reset-eye" title="시점 복원" aria-label="시점 복원"><i data-icon="Scan"></i></button>
+        </div>
+        <span class="scenery-caption">가상 배경 · 실제 조망과 다릅니다</span>
+      </div>
+      <button class="open-panel glass" id="show-panel"><i data-icon="Sofa"></i>가구</button>
+      <div class="toast" role="status" hidden></div>
+      <div id="loading"><div class="loader"></div><span>공간을 그리고 있어요</span></div>
+      <div id="unavailable" hidden>
+        <h2>3D 화면을 열 수 없습니다.</h2>
+        <p>하드웨어 가속을 켠 최신 Chrome 또는 Safari에서 열어 주세요.</p>
+        <a href="docs/guide.pdf">우리 집 평면과 가구 배치 PDF 열기</a>
+        <a href="docs/references/unit_84B_250528.jpg">84B 원도면 열기</a>
+      </div>
+    </section>
+    <aside id="panel" aria-label="가구 편집">
+      <button class="grip" title="패널 크기" aria-label="패널 크기"><span></span></button>
+      <div id="browse">
+        <div class="tabs">
+          <button class="active" data-tab="catalog">가구 추가</button>
+          <button data-tab="placed">배치한 가구 <b id="count">28</b></button>
+          <button id="collapse" class="square" title="가구 패널 접기" aria-label="가구 패널 접기"><i data-icon="PanelRightClose"></i></button>
+        </div>
+        <div class="filters">
+          <label class="search"><i data-icon="Search"></i><input type="search" aria-label="가구 검색" placeholder="가구 검색" autocomplete="off"><kbd>/</kbd></label>
+          <div class="chips"></div>
+        </div>
+        <div class="catalog scroller" id="catalog"></div>
+        <div id="placed" class="scroller" hidden></div>
+      </div>
+      <div id="edit" class="scroller" hidden>
+        <div class="edit-top">
+          <button id="back"><i data-icon="ArrowLeft"></i>가구 목록</button>
+          <button id="close-edit" class="square" aria-label="선택 해제"><i data-icon="X"></i></button>
+        </div>
+        <div class="edit-preview"><img id="edit-image" alt=""><span id="location"></span></div>
+        <label class="name"><input maxlength="32" aria-label="가구 이름" id="name" placeholder="가구 이름"><i data-icon="Pencil"></i></label>
+        <div id="dune" class="section" hidden>
+          <div class="row"><strong id="dune-anchor"></strong><small id="island-gap"></small></div>
+          <div class="btn-pair">
+            <button id="swap-dune1800">듄 1,800</button>
+            <button id="swap-dune2000">듄 2,000</button>
+          </div>
+        </div>
+        <form id="dimensions">
+          <div class="row"><strong>크기</strong><small>단위 mm</small></div>
+          <div class="sizes">
+            <label>너비<input type="number" id="width" min="50" max="6000" step="1" required></label>
+            <label>깊이<input type="number" id="depth" min="50" max="6000" step="1" required></label>
+            <label>높이<input type="number" id="height" min="5" max="2400" step="1" required></label>
+          </div>
+          <button class="apply" type="submit">크기 적용</button>
+        </form>
+        <div class="section">
+          <div class="row"><strong>회전</strong><b id="angle"></b></div>
+          <div class="btn-pair"><button id="left"><i data-icon="RotateCcw"></i>90°</button><button id="right"><i data-icon="RotateCw"></i>90°</button></div>
+          <input type="range" id="rotation" aria-label="회전 각도" min="0" max="359" step="1">
+        </div>
+        <div class="section"><div class="row"><strong>색상</strong><small id="color-code"></small></div><div id="swatches"></div></div>
+        <div class="section"><div class="row"><strong>공간 이동</strong></div><select id="move-room" aria-label="가구를 옮길 방"></select></div>
+        <div class="section btn-pair"><button id="duplicate"><i data-icon="Copy"></i>복제</button><button id="remove" class="danger"><i data-icon="Trash2"></i>삭제</button></div>
+        <p class="footnote">화살표로 10 mm씩 이동 · Shift와 함께 100 mm<br>치수는 가구의 바닥 점유 범위 기준입니다.</p>
+      </div>
+      <div id="tour" class="scroller" hidden>
+        <div class="row"><strong>실내 둘러보기</strong><button id="exit" class="square" title="3D 보기로 돌아가기" aria-label="3D 보기로 돌아가기"><i data-icon="X"></i></button></div>
+        <div id="mini-map"></div>
+        <p class="footnote">원하는 방으로 바로 이동하세요. 화면을 끌어 시선을 돌리고 방향키로 움직일 수 있어요.</p>
+        <div id="tour-rooms"></div>
+        <button id="back-to-edit" class="apply"><i data-icon="Box"></i>가구 배치로 돌아가기</button>
+      </div>
+    </aside>
+  </main>
+</div>
+<dialog id="references">
+  <div class="dialog-heading"><div><p>도안 푸르지오 디아델  ·  84B</p><h2>공간 자료실</h2></div><button class="square" data-close aria-label="닫기"><i data-icon="X"></i></button></div>
+  <nav class="ref-tabs"><button class="active" data-page="drawing">평면도</button><button data-page="material">마감 견본</button><button data-page="photos">참고 사진</button><button data-page="sources">원본 자료</button></nav>
+  <div class="ref-body">
+    <section data-ref="drawing">
+      <h3>발코니 확장 기본형</h3>
+      <p>거실 창을 아래로 두면 <b>현관이 오른쪽, 안방이 왼쪽</b>입니다. 공식 대표 도면은 좌우가 반대입니다.</p>
+      <div class="drawing-switch">
+        <button data-drawing="unit" aria-pressed="true">우리 집 방향</button>
+        <button data-drawing="original" aria-pressed="false">공식 대표 도면</button>
+        <a href="docs/guide.pdf" target="_blank" rel="noopener">인쇄용 PDF <i data-icon="ArrowUpRight"></i></a>
+      </div>
+      <div id="unit" role="img" aria-label="현관 오른쪽, 안방 왼쪽으로 배치한 남서향 평면"><!--UNIT--></div>
+      <a id="original" href="docs/references/unit_84B_250528.jpg" target="_blank" rel="noopener" hidden><img alt="84B 확장기본형 치수 도면"></a>
+      <div class="room-table"></div>
+      <p>방 치수는 도면에 적힌 값입니다. 문·창 위치, 벽 두께와 수납장 크기는 그림 비례로 추정했고 천장고는 2,400 mm로 가정했습니다. 실제 가구 주문 전에는 현장 실측이 필요합니다.</p>
+    </section>
+    <section data-ref="material" hidden>
+      <h3>84B 마감재 견본</h3>
+      <p>2024년 마감재 목록에서 추출한 기본·확장 품목입니다. 색상은 견본 픽셀의 중앙값으로, 생산 시기와 조명에 따라 차이가 있습니다.</p>
+      <div id="samples"></div>
+    </section>
+    <section data-ref="photos" hidden>
+      <h3>같은 단지의 다른 평형</h3>
+      <p>공식 84B 실내 사진은 확인되지 않았습니다. 아래의 전시 가구와 유상 옵션은 색과 스타일만 참고하세요.</p>
+      <div id="photos"></div>
+    </section>
+    <section data-ref="sources" hidden>
+      <h3>원본 파일과 조사 기록</h3>
+      <p>평면과 마감은 84B 자료를 기준으로 했습니다. 확장 기본형에 없는 유상 중문·매립 붙박이장·특화 마감은 제외했습니다. 예시 가구와 가전은 공급 사양을 뜻하지 않습니다.</p>
+      <div id="sources">
+        <a href="docs/guide.pdf" target="_blank" rel="noopener">입주 전 공간 노트 · 평면과 실측 기록지 PDF<i data-icon="ArrowUpRight"></i></a>
+        <a href="docs/research.md" target="_blank" rel="noopener">평면과 마감 조사 기록<i data-icon="ArrowUpRight"></i></a>
+        <a href="docs/official-options.md" target="_blank" rel="noopener">기본 사양과 유상 옵션 비교표<i data-icon="ArrowUpRight"></i></a>
+      </div>
+      <p>거실 창 남서향과 대전의 태양 위치를 바탕으로 빛의 방향을 표현했습니다. 주변 동의 차폐와 날씨는 반영하지 않았습니다. 실내 전경에는 보문산에서 촬영한 <a href="https://commons.wikimedia.org/wiki/File:Daejeon_city_panoramic_Lydon.jpg" target="_blank" rel="noopener">Pmlydon의 대전 사진</a>을 곡면에 투영하고 시간대에 따라 색과 밝기를 바꿨습니다. 야경의 불빛은 연출입니다. 배경 이미지 저작권 조건은 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>입니다.</p>
+    </section>
+  </div>
+</dialog>
+<dialog id="confirm">
+  <h2></h2><p></p><div class="btn-pair"><button data-close>취소</button><button id="proceed" class="primary">확인</button></div>
+</dialog>
+<script>/*APP*/</script>
+</body>
+</html>

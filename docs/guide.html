@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>도안 푸르지오 디아델 · 84B 입주 전 공간 노트</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Pretendard;src:url(../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2);font-weight:100 900}
+*{box-sizing:border-box}
+@page{size:A4;margin:0}
+:root{--ink:#24332d;--muted:#58695f;--green:#254f42;--clay:#a45632;--pale:#edf1eb;--hair:#d5dbd3}
+body{margin:0;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);letter-spacing:-.025em;word-break:keep-all;font-size:10.2pt;line-height:1.55;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:210mm;height:296.8mm;padding:13mm 17mm 19mm;background:#fff;break-after:page}
+.page:last-child{break-after:auto}
+@media screen{body{background:#dfe3de}.page{margin:6mm auto;box-shadow:0 5px 15px #2221}}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+header,footer,.between{display:flex;align-items:center;justify-content:space-between}
+header,footer{font-size:8.4pt;font-weight:570;color:var(--muted)}
+header{border-top:1.4pt solid var(--green);padding:3.2mm 0 9mm}
+header b,footer b{color:var(--green);font-weight:720}
+header span,.eyebrow{font-size:8.3pt;letter-spacing:.095em;font-weight:650;color:var(--clay)}
+footer{position:absolute;bottom:10mm;left:17mm;right:17mm;border-top:.65pt solid var(--hair);padding-top:3mm}
+footer span{font-size:8.1pt}
+footer b{letter-spacing:.07em}
+a{color:var(--green);text-underline-offset:2px;text-decoration-thickness:.6pt}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.26;font-weight:720;color:var(--ink)}
+h1{font-size:30pt;margin:2mm 0 3mm}
+h2{font-size:23pt;margin-bottom:3mm}
+h3{font-size:13.4pt;margin:0 0 2mm}
+.lead{font-weight:460;color:var(--muted);font-size:10.7pt;line-height:1.6}
+img{display:block;width:100%;object-fit:cover;border-radius:2.5mm}
+small,.note,.foot{display:block;color:var(--muted);font-size:8.6pt;line-height:1.55}
+b{font-weight:660}
+.cover{background:#fbfaf7}
+.cover h1{font-size:31pt;line-height:1.3}
+.big{font-size:43pt;font-weight:590;letter-spacing:-.075em;color:var(--green)}
+.hero{height:120mm;margin:10mm 0 9mm}
+.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm}
+.detail{border-top:.8pt solid var(--hair);padding-top:4mm;margin-top:4mm}
+.detail p,figcaption{font-size:9.6pt;line-height:1.55;color:var(--muted)}
+.detail b{display:block;font-size:12.4pt;margin:1mm 0 2mm}
+.index{font-size:8.8pt;color:var(--clay);letter-spacing:.05em;font-weight:700}
+.fig-title{font-weight:690;display:block;color:var(--ink);font-size:11.5pt;letter-spacing:-.038em;margin:2.8mm 0 1.1mm}
+.notes{margin-top:5.5mm;padding:4mm 5mm;background:var(--pale);border-radius:2mm;font-size:9.6pt;line-height:1.6}
+.subline{display:flex;justify-content:space-between;align-items:center;margin-top:5mm}
+.scale{font-size:8.8pt;color:var(--green);font-weight:630}
+.scale-line{width:50mm;display:flex;justify-content:space-between;position:relative;padding-top:1.9mm;border-top:1pt solid var(--ink);font-size:7.8pt}
+.scale-line:before,.scale-line:after{content:"";position:absolute;top:-1.2mm;width:.35mm;height:2.2mm;background:var(--ink)}
+.scale-line:before{left:0}.scale-line:after{right:0}
+.plan{width:172mm;height:118mm;margin:1mm auto 1mm;border-radius:0}
+table{border-collapse:collapse;width:100%;font-size:9.5pt;text-align:left}
+th,td{border-bottom:.6pt solid var(--hair);padding:2.25mm 2.3mm;line-height:1.35}
+th{color:var(--green);background:var(--pale);font-weight:650;font-size:8.6pt}
+td:first-child{font-weight:630}
+.measure{margin-top:5mm}
+.measure td{padding-block:3.1mm}
+.measure td:first-child{width:29mm}
+.measure td:nth-child(2){width:37mm;font-weight:560;color:var(--green)}
+.wide{margin-top:5.3mm}
+.wide img{height:83mm;object-position:center 59%}
+.living .wide img{height:92mm;object-position:center 64%}
+.grid2 img{height:56.5mm}
+.second{margin-top:6mm}
+.text-note{margin-top:5mm;line-height:1.63;font-size:9.25pt;color:var(--muted)}
+.colors{margin:6.5mm 0 4mm;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm 4mm}
+.colors img{height:17.5mm;border:.4pt solid #263b3010;border-radius:1.7mm;margin-bottom:1.6mm}
+.colors b{display:block;font-size:10.3pt}
+.colors small{font-size:8.25pt;color:#5d665d}
+.colors code{font-family:inherit;font-size:8.1pt;font-weight:480;color:var(--muted);letter-spacing:.015em}
+.materials{border-top:.7pt solid var(--hair);padding-top:4mm;margin-top:5.5mm}
+.materials p{font-size:9.3pt;line-height:1.5}
+.links{font-size:9pt;display:flex;gap:5mm;align-items:center;flex-wrap:wrap}
+.write{margin:6mm 0 6mm}
+.write td{height:10.5mm}
+.write td:nth-child(2){font-size:9.2pt;color:var(--muted)}
+.write td:first-child{width:26mm}.write td:last-child{width:55mm}
+.products td{height:10mm}
+.products th:first-child{width:42mm}
+.products th:last-child{width:54mm}
+.line{display:inline-block;border-bottom:.7pt solid #9aa79c;width:32mm;height:4mm}
+.check{font-size:9.2pt;margin-top:5mm}
+.check b{font-weight:630}
+@media print{body{margin:0}.page{margin:0}}
+</style>
+</head>
+<body>
+<section class="page cover">
+  <header><b>대전 도안 푸르지오 디아델</b><span>입주 전 공간 노트 &nbsp; / &nbsp; 2026. 12. 18</span></header>
+  <div class="between">
+    <div>
+      <div class="eyebrow">31블록 &nbsp; · &nbsp; 전용 84.95㎡</div>
+      <h1>우리 집 가구 배치</h1>
+      <p class="lead">발코니 확장 기본형 · 남서향 · 현관 오른쪽</p>
+    </div>
+    <div class="big">84B</div>
+  </div>
+  <img class="hero" src="views/overview.jpg" alt="현관이 오른쪽인 확장형 3D 모형">
+  <div class="grid3">
+    <div class="detail"><span class="index">02 / 도면</span><b>거실 창이 아래</b><p>안방부터 거실, 침실 2와 3까지 순서대로 배치했습니다. 인쇄용 평면에서 문 위치를 확인하세요.</p></div>
+    <div class="detail"><span class="index">03–04 / 배치</span><b>네 사람이 앉는 식탁</b><p>원형 식탁에서 거실까지 이어지는 동선과 침실별 가구의 크기를 살펴보세요.</p></div>
+    <div class="detail"><span class="index">05–06 / 입주 준비</span><b>마감과 실측</b><p>벽지와 바닥 견본을 확인한 뒤 마지막 장에 벽 길이와 보유 가구의 외곽 치수를 적으세요.</p></div>
+  </div>
+  <p class="text-note">공식 84B 도면을 바탕으로 만든 배치 예시입니다. 가구와 소품은 자유롭게 바꿀 수 있습니다.<br>방 치수는 공식 도면을 따르고, 문·창과 수납장 크기는 그림에서 추정했습니다.</p>
+  <footer><span>도안 푸르지오 디아델 &nbsp; / &nbsp; 발코니 확장 기본형</span><b>01 &nbsp; / &nbsp; 06</b></footer>
+</section>
+
+<section class="page">
+  <header><b>84B &nbsp; / &nbsp; 우리 집 기준 평면</b><span>01 &nbsp; 형태와 치수</span></header>
+  <h2>거실 창을 아래로, 안방은 왼쪽에</h2>
+  <p class="lead">세대 방향에 맞춰 공식 대표 도면을 좌우로 뒤집었습니다. 진한 선은 벽, 베이지색은 고정 가구,<br>점선 호는 문이 열리는 범위를 나타냅니다. 식탁과 침대 같은 이동식 가구는 비웠습니다.</p>
+  <img class="plan" src="views/plan.svg" alt="남서향 확장 84B 평면, 오른쪽 현관, 안방 앞 발코니와 피난구실">
+  <div class="between"><span class="scale">A4 실제 크기 인쇄 시 1:100 &nbsp; · &nbsp; 기준선 길이 50 mm</span><div class="scale-line"><span>0</span><span>5 m</span></div></div>
+  <table class="measure">
+    <thead><tr><th>공간</th><th>너비 × 깊이 (mm)</th><th>가구를 놓기 전에 볼 곳</th></tr></thead>
+    <tbody>
+    <tr><td>거실</td><td>4,390 × 3,640</td><td>소파 벽의 콘센트와 창 쪽 커튼 여유</td></tr>
+    <tr><td>주방·식당</td><td>4,950 × 3,340</td><td>아일랜드와 장을 포함한 구간, 실제 빈 폭은 별도 확인</td></tr>
+    <tr><td>안방</td><td>3,600 × 3,600</td><td>드레스룸·욕실·발코니로 나가는 길</td></tr>
+    <tr><td>침실 2</td><td>2,700 × 3,430</td><td>방문 회전 범위와 창문 아래 가구 높이</td></tr>
+    <tr><td>침실 3</td><td>3,000 × 3,430</td><td>책상 뒤 전선, 의자를 뺄 공간과 햇빛 반사</td></tr>
+    </tbody>
+  </table>
+  <p class="text-note">표의 치수는 <a href="https://xn--bo1bqfu2b85ibyrva55mg3nt4z.com/images/space/unit_84B_250528.jpg">84B 공식 평면도</a> 가운데 확장 기본형에 표시된 값입니다. 문 위치와 벽 두께는 추정값입니다. 도면을 자로 잰 수치로 가구를 발주하지 마세요. 천장고는 모델에서 2,400 mm로 설정했습니다.</p>
+  <footer><span>거실 창 기준 남서향 &nbsp; / &nbsp; 단위 mm</span><b>02 &nbsp; / &nbsp; 06</b></footer>
+</section>
+
+<section class="page living">
+  <header><b>84B &nbsp; / &nbsp; 가구 배치 예시</b><span>02 &nbsp; 거실과 주방</span></header>
+  <h2>주방에서 바라본 오후의 거실</h2>
+  <p class="lead">평면에서 오른쪽 벽에는 소파를, 왼쪽 아트월에는 TV장을 놓았습니다. 창을 바라보면 화면처럼<br>왼쪽에 소파가 보입니다. 고정된 아일랜드 앞에는 네 사람이 앉는 원형 식탁을 배치했습니다.</p>
+  <figure class="wide">
+    <img src="views/living.jpg" alt="남서향 거실의 오후 빛">
+    <figcaption><strong class="fig-title">거실 &nbsp; · &nbsp; 오후 2시 30분</strong>소파 2,820 × 990 mm, 테이블 1,160 × 660 mm입니다. 예시 배치에서 두 가구 사이의 간격은 약 665 mm입니다. 소파의 깊이를 늘리면 테이블 사이로 지나는 공간이 줄어듭니다.</figcaption>
+  </figure>
+  <div class="grid2 second">
+    <figure><img src="views/kitchen.jpg" alt="거실에서 바라본 식탁과 주방"><figcaption><strong class="fig-title">식탁에서 아일랜드까지 약 630 mm</strong>지름 1,100 mm 식탁을 놓고 의자는 양쪽에 두었습니다. 의자를 빼서 냉장고 문과 겹치는지 확인하세요.</figcaption></figure>
+    <figure><img src="views/evening.jpg" alt="저녁의 거실"><figcaption><strong class="fig-title">같은 거실 &nbsp; · &nbsp; 저녁 8시</strong>따뜻한 조명을 켠 예시입니다. 웹 화면에서 날짜와 시각을 바꾸면 햇빛의 방향도 바뀝니다.</figcaption></figure>
+  </div>
+  <p class="text-note">2027년 9월 15일 대전, 남서향 225°를 가정했습니다. 날씨와 주변 건물의 그림자는 제외했습니다.<br>창밖은 가상 배경입니다. <a href="https://commons.wikimedia.org/wiki/File:Daejeon_city_panoramic_Lydon.jpg">Pmlydon의 보문산 전경</a>을 곡면에 투영하고 밤에는 불빛을 더했습니다. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+  <footer><span>장식·가전·조명은 연출 예시 &nbsp; / &nbsp; 실제 세대 조망과 다름</span><b>03 &nbsp; / &nbsp; 06</b></footer>
+</section>
+
+<section class="page">
+  <header><b>84B &nbsp; / &nbsp; 가구 배치 예시</b><span>03 &nbsp; 침실 세 곳</span></header>
+  <h2>침대 옆으로 발코니 길을 남겼습니다</h2>
+  <p class="lead">안방은 침대 머리를 바깥쪽 벽에 붙였습니다. 침실 2에는 싱글 침대와 책상을, 가장 오른쪽<br>침실 3에는 작업용 책상과 라운지체어를 놓았습니다. 작은방의 용도는 예시입니다.</p>
+  <figure class="wide">
+    <img src="views/bed1.jpg" alt="안방의 침대와 양옆 조명 협탁">
+    <figcaption><strong class="fig-title">안방 &nbsp; · &nbsp; 3,600 × 3,600 mm</strong>프레임을 포함한 폭이 1,780 mm인 침대와 폭 440 mm짜리 협탁 두 개를 놓았습니다. 벽을 따라 가구 세 개의 폭을 빼면 간격에 쓸 수 있는 길이가 모두 940 mm입니다. 커튼과 협탁 사이도 확인하세요.</figcaption>
+  </figure>
+  <div class="grid2 second">
+    <figure><img src="views/bed2.jpg" alt="침실 2의 싱글 침대와 책상"><figcaption><strong class="fig-title">침실 2 &nbsp; · &nbsp; 2,700 × 3,430 mm</strong>침대 1,140 × 2,110 mm와 책상 1,360 × 610 mm를 나란히 배치했습니다. 의자를 당겼을 때 발치가 좁아지는지 확인하세요.</figcaption></figure>
+    <figure><img src="views/bed3.jpg" alt="침실 3을 서재로 쓴 예시"><figcaption><strong class="fig-title">침실 3 &nbsp; · &nbsp; 3,000 × 3,430 mm</strong>창가에 1,640 × 710 mm 책상을 두고 옆 벽에 책장을 놓았습니다. 창문을 열거나 블라인드를 내릴 수 있는지 살펴보세요.</figcaption></figure>
+  </div>
+  <div class="notes"><b>가구 주문 전</b> &nbsp; 붙박이장 옵션은 모델에 넣지 않았습니다. 장을 별도로 들일 때는 문이 열린 깊이와 옷을 꺼낼 자리를 더해서 재세요. 안방 발코니와 피난구실 앞은 비워 두었습니다.</div>
+  <footer><span>가상 배경 사진 제공 Pmlydon &nbsp; · &nbsp; CC BY-SA 4.0 &nbsp; / &nbsp; 출처는 3쪽</span><b>04 &nbsp; / &nbsp; 06</b></footer>
+</section>
+
+<section class="page">
+  <header><b>84B &nbsp; / &nbsp; 색과 재료</b><span>04 &nbsp; 기본 마감</span></header>
+  <h2>밝은 회베이지 마루와 미색 수납장</h2>
+  <p class="lead">84B 마감재 목록에서 기본형과 발코니 확장에 해당하는 견본을 골랐습니다. 코드는 견본 이미지에서<br>읽은 대표색입니다. 실제 납품 색상은 계약 사양과 현장 견본으로 확인하세요.</p>
+  <div class="colors">
+    <div><img src="references/samples/wall.jpg" alt="벽지"><b>실크벽지</b><small>개나리 57174-2</small><code>#EEEEE3 &nbsp; · &nbsp; 1쪽</code></div>
+    <div><img src="references/samples/floor.jpg" alt="강마루"><b>거실·침실 바닥</b><small>소폭 강마루 · 섬유판</small><code>#D1CCC0 &nbsp; · &nbsp; 2쪽</code></div>
+    <div><img src="references/samples/feature.jpg" alt="아트월"><b>거실 아트월</b><small>수입 타일 600 × 1,200</small><code>#F0EBE5 &nbsp; · &nbsp; 2쪽</code></div>
+    <div><img src="references/samples/cabinets.png" alt="주방 가구"><b>주방 가구</b><small>PET 마감</small><code>#F6F5EE &nbsp; · &nbsp; 8쪽</code></div>
+    <div><img src="references/samples/worktop.jpg" alt="조리대 상판"><b>조리대 상판</b><small>인조대리석</small><code>#EDEAE3 &nbsp; · &nbsp; 4쪽</code></div>
+    <div><img src="references/samples/splash.jpg" alt="주방 벽"><b>주방 벽</b><small>태영 TWHD 4933M</small><code>#ECEAE8 &nbsp; · &nbsp; 2쪽</code></div>
+    <div><img src="references/samples/foyer.jpg" alt="현관 타일"><b>현관 바닥</b><small>수입 타일 600 × 600</small><code>#EFEEEB &nbsp; · &nbsp; 2쪽</code></div>
+    <div><img src="references/samples/bathFloor.jpg" alt="욕실 타일"><b>욕실 바닥</b><small>태영 TFF 4143</small><code>#E7E4DD &nbsp; · &nbsp; 2~3쪽</code></div>
+    <div><img src="references/samples/balcony.jpg" alt="발코니 타일"><b>발코니·다용도실</b><small>삼현 HLD-655S3247</small><code>#ECE7E1 &nbsp; · &nbsp; 3쪽</code></div>
+    <div><img src="references/samples/shower.jpg" alt="공용 욕실 벽"><b>공용 욕실 벽</b><small>태영 TWHD 4634M</small><code>#DFDED9 &nbsp; · &nbsp; 2쪽</code></div>
+    <div><img src="references/samples/bath.jpg" alt="안방 욕실 벽"><b>안방 욕실 벽</b><small>태영 TWHD 8741M</small><code>#E2E0DB &nbsp; · &nbsp; 3쪽</code></div>
+    <div><img src="references/samples/trim.jpg" alt="문과 걸레받이"><b>문과 걸레받이</b><small>시트 마감</small><code>#F4F3EE &nbsp; · &nbsp; 1쪽</code></div>
+  </div>
+  <div class="grid2 materials">
+    <div><h3>기본형을 유지한 곳</h3><p>현관 중문, 침실 2·3 붙박이장, 드레스룸 통합, 주방 특화와 광폭 마루는 제외했습니다. 아일랜드 하부장과 드레스룸 선반은 포함했습니다.</p></div>
+    <div><h3>설치 전에 다시 볼 곳</h3><p>31블록 임대 공고에는 확장과 시스템에어컨이 포함됩니다. 실내기 위치와 대수는 미확인입니다. 냉장고장 내측 폭과 다용도실 급배수 위치를 확인하세요.</p></div>
+  </div>
+  <p class="text-note">마감재 목록은 2024년 7월 22일 자료입니다. 84B 주택형이 명시된 공식 문서를 사용했습니다. 같은 단지 106A·124A·145A 견본주택 사진은 스타일을 참고할 때만 활용했습니다.</p>
+  <div class="links second">
+    <a href="https://xn--bo1bqfu2b85ibyrva55mg3nt4z.com/free/finish_84B.pdf">84B 마감재 목록</a>
+    <a href="https://xn--bo1bqfu2b85ibyrva55mg3nt4z.com/free/paidoption-guide.pdf#page=12">선택품목 안내</a>
+    <a href="https://xn--bo1bqfu2b85ibyrva55mg3nt4z.com/upload_design/popup/250701/%EB%8F%84%EC%95%88%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%EB%94%94%EC%95%84%EB%8D%B8_31%EB%B8%94%EB%A1%9D_%EC%9E%84%EC%B0%A8%EC%9D%B8%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0_%EC%A0%84%EB%AC%B8.pdf">31블록 임대 공고</a>
+    <a href="https://xn--bo1bqfu2b85ibyrva55mg3nt4z.com/space/interior.php">공식 실내 사진</a>
+  </div>
+  <footer><span>온라인 자료 확인일 &nbsp; / &nbsp; 2026. 12. 18</span><b>05 &nbsp; / &nbsp; 06</b></footer>
+</section>
+
+<section class="page">
+  <header><b>84B &nbsp; / &nbsp; 현장 기록지</b><span>05 &nbsp; 사전점검</span></header>
+  <h2>가장 좁은 곳을 기준으로 재세요</h2>
+  <p class="lead">가구가 놓일 벽의 위·중간·아래를 각각 재고 가장 작은 값을 적으세요. 문틀, 걸레받이, 콘센트가<br>튀어나온 부분을 표시하고, 줄자 눈금이 보이는 사진을 함께 남기면 다시 확인하기 좋습니다.</p>
+  <div class="between second"><h3>집의 유효 치수 &nbsp; <small style="display:inline">단위 mm</small></h3><span class="note">확인일 &nbsp; <span class="line"></span></span></div>
+  <table class="write">
+    <thead><tr><th>위치</th><th>확인할 부분</th><th>실측값 · 사진 번호</th></tr></thead>
+    <tbody>
+      <tr><td>현관·복도</td><td>문을 완전히 연 폭과 높이, 복도에서 꺾이는 폭</td><td></td></tr>
+      <tr><td>거실</td><td>소파 벽 길이, 커튼 박스 깊이와 TV 단자 위치</td><td></td></tr>
+      <tr><td>주방</td><td>냉장고장 내부 너비·깊이·높이, 아일랜드와 식탁 사이</td><td></td></tr>
+      <tr><td>안방</td><td>침대 머리 쪽 벽과 콘센트, 발코니 출입 폭</td><td></td></tr>
+      <tr><td>침실 2·3</td><td>방문을 열었을 때 남는 길이, 창틀 아래 높이</td><td></td></tr>
+      <tr><td>다용도실</td><td>수전·배수구 위치, 문을 연 폭과 세탁기 뒤 여유</td><td></td></tr>
+      <tr><td>천장·창호</td><td>천장고, 에어컨 위치와 점검구, 커튼 간섭</td><td></td></tr>
+    </tbody>
+  </table>
+  <h3>우리 가구의 실제 크기</h3>
+  <p class="note">팔걸이와 손잡이까지 포함해 바깥 치수를 적으세요. 서랍과 문을 열 때 필요한 공간은 여유 칸에 적습니다.</p>
+  <table class="products" style="margin-top:3mm">
+    <thead><tr><th>제품명 · 놓을 방</th><th>너비</th><th>깊이</th><th>높이</th><th>열림 여유 · 메모</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="notes"><b>웹에서 비교하기</b> &nbsp; 평면도에서 가구를 선택해 실측한 크기를 입력하세요. ‘크기 적용’을 누르면 배치가 바뀝니다. 여러 안을 비교하려면 ‘저장’에서 ‘배치 파일 저장’을 선택해 각각 다른 이름으로 보관하세요.</div>
+  <footer><span>현장 실측 후 가구 반입 경로와 문 열림까지 확인하세요.</span><b>06 &nbsp; / &nbsp; 06</b></footer>
+</section>
+</body>
+</html>
