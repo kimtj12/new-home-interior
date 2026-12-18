@@ -1,4 +1,5 @@
 import plan from '../docs/plan.json' with { type: 'json' }
+import osbyLayout from '../docs/views/osby1800.json' with { type: 'json' }
 export { plan }
 export type Room = keyof typeof plan.rooms
 export type Space = Room | 'all'
@@ -18,6 +19,20 @@ export const products = {
   dining: ['kitchen', 1100, 1100, 750, '#ae754c'],
   dune1800: ['kitchen', 1800, 900, 750, '#764b34'],
   dune2000: ['kitchen', 2000, 900, 750, '#764b34'],
+  osby1400: ['kitchen', 1400, 800, 745, '#d4a673'],
+  osby1600: ['kitchen', 1600, 800, 745, '#d4a673'],
+  osby1800: ['kitchen', 1800, 800, 745, '#d4a673'],
+  osby2000: ['kitchen', 2000, 800, 745, '#d4a673'],
+  osbychair: ['kitchen', 480, 580, 770, '#d4a673'],
+  osbybench1100: ['kitchen', 1100, 470, 760, '#d4a673'],
+  osbybench1200: ['kitchen', 1200, 470, 760, '#d4a673'],
+  osbybench1400: ['kitchen', 1400, 470, 760, '#d4a673'],
+  weather1800: ['kitchen', 1800, 900, 750, '#764b34'],
+  weather2000: ['kitchen', 2000, 900, 750, '#764b34'],
+  weather2200: ['kitchen', 2200, 900, 750, '#764b34'],
+  goldenchair: ['kitchen', 525, 570, 770, '#764b34'],
+  amanchair: ['kitchen', 580, 540, 735, '#764b34'],
+  solvchair: ['kitchen', 530, 520, 800, '#764b34'],
   chair: ['kitchen', 490, 510, 790, '#99613d'],
   bed: ['bedroom', 1780, 2180, 1060, '#809387'],
   single: ['bedroom', 1140, 2110, 940, '#8097ad'],
@@ -27,6 +42,7 @@ export const products = {
   desk: ['study', 1500, 710, 760, '#b5855d'],
   swivel: ['study', 610, 610, 940, '#3a4543'],
   shelves: ['study', 1450, 325, 1810, '#a47450'],
+  trofast: ['study', 930, 440, 530, '#f5e2c4'],
   plant: ['decor', 620, 620, 1540, '#e1d5be'],
   lamp: ['decor', 445, 445, 1560, '#f2ddb6'],
   rug: ['decor', 2700, 2040, 15, '#e4cfac'],
@@ -37,6 +53,14 @@ export const products = {
 } as const
 export type Kind = keyof typeof products
 export const dunes=['dune1800','dune2000'] as const
+const osbyTables=['osby1400','osby1600','osby1800','osby2000'] as const
+const weatherTables=['weather1800','weather2000','weather2200'] as const
+export const diningTables=[...dunes,...osbyTables,...weatherTables] as const
+// 저장 파일은 규격별 식별자를 유지하고, 목록에서만 같은 제품을 한데 묶는다.
+export const catalog:readonly (readonly Kind[])[]=[
+  dunes,osbyTables,['osbybench1100','osbybench1200','osbybench1400'],['osbychair'],
+  weatherTables,['goldenchair'],['amanchair'],['solvchair'],['trofast']
+]
 export const kinds = Object.keys(products) as Kind[]
 export type Item = {
   id:string, kind:Kind, w:number, d:number, h:number,
@@ -48,7 +72,14 @@ export function item(kind:Kind,id:string, x:number, z:number, angle=0, overrides
   return {kind,id,x,z,angle,w,d,h,color,...overrides}
 }
 
-export function initial(example:'round'|'six'|typeof dunes[number]='dune1800',gap=0):Layout {
+export function initial(example:'osby1800'|typeof dunes[number]='osby1800',gap=0):Layout {
+  if(example==='osby1800')return parseLayout(osbyLayout)!
+  const z=plan.fixed.island[3]+gap+products[example][1]/2
+  return {items:[item(example,'i7',8270,z,90)],reversed:true}
+}
+
+// 이전 자동 저장본 판별과 기존 안내서의 비교 이미지 재생성에 사용한다.
+export function legacyExample(example:'round'|'six'|typeof dunes[number],gap=0):Layout {
   const sixSeats=example==='six'
   const items:Item[]=[]
   function add(kind:Kind, x:number, z:number, angle=0, overrides?:Partial<Item>){

@@ -64,5 +64,6 @@ export function develop(renderer:T.WebGLRenderer){
     ao.render(renderer,hdr)
     renderer.setRenderTarget(null)
     output.render(renderer)
+    return hdr.texture
   }
 }

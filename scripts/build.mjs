@@ -19,7 +19,8 @@ const compile=async (entry,extra={})=>{
     minify:true,charset:'utf8',target:['es2022','safari16'],legalComments:'inline',
     define:{SAMPLES:JSON.stringify(embedded),...extra}
   })
-  return outputFiles[0].text.replaceAll('</script','<\\/script')
+  // 패스 트레이서의 GLSL에 섞인 들여쓰기를 정리한다.
+  return outputFiles[0].text.replace(/^(\t+) +\t/gm,'$1\t').replaceAll('</script','<\\/script')
 }
 if(process.argv.includes('--thumbs')){
   const {chromium}=await import('playwright')
@@ -51,7 +52,7 @@ if(process.argv.includes('--thumbs')){
     DAYLIGHT:JSON.stringify(daylight().toString('base64')),
     DRAWING:JSON.stringify(await url('docs/references/unit_84B_250528.jpg'))
   })
-  const licenses=['three/LICENSE','suncalc/LICENSE','lucide/LICENSE','n8ao/LICENSE','postprocessing/LICENSE.md','pretendard/dist/LICENSE.txt']
+  const licenses=['three/LICENSE','three-gpu-pathtracer/LICENSE','three-mesh-bvh/LICENSE','suncalc/LICENSE','lucide/LICENSE','n8ao/LICENSE','postprocessing/LICENSE.md','pretendard/dist/LICENSE.txt']
   const notices=await Promise.all(licenses.map(async file=>file.split('/')[0]+'\n'+await read('node_modules/'+file)))
   const unit=await read('docs/views/plan.svg')
   const html=markup.replace('/*STYLES*/',()=>css).replace('/*APP*/',()=>js).replace('<!--UNIT-->',()=>unit)

@@ -1,4 +1,4 @@
-import {center,dunes,extent,initial,item,kinds,nearby,plan,problem,products,roomAt,roomKeys,mainRooms,type Item,type Kind,type Layout,type Room} from './model.ts'
+import {catalog,center,extent,initial,item,nearby,plan,problem,products,roomAt,roomKeys,mainRooms,type Item,type Kind,type Layout,type Room} from './model.ts'
 import {fileActions,readDraft,storeDraft} from './files.ts'
 import {$,$$,input,button,element,imageEl,icon,previews,renderCatalog,sizeText,fmt,label,toast,confirmAction} from './ui.ts'
 import {Interaction} from './interaction.ts'
@@ -138,16 +138,15 @@ export function editor(s:Studio,refreshRooms:()=>void){
 
   let category='all'
   function filter(){
-    const term=search.value.replaceAll(' ','').toLowerCase()
-    const list=kinds.filter(k=>(category==='all'||products[k][0]===category)&&
-      (ko.kinds[k].replaceAll(' ','').toLowerCase().includes(term)||k.includes(term)))
-    renderCatalog(list,add)
+    const term=search.value.replace(/[ ,]/g,'').toLowerCase()
+    const list=catalog.filter(group=>category==='all'||products[group[0]][0]===category)
+    const count=renderCatalog(list,term,add)
     for(const chip of $$('.chips button')){
       const active=chip.dataset.category===category
       chip.classList.toggle('active',active)
       chip.setAttribute('aria-pressed',String(active))
     }
-    if(!list.length){
+    if(!count){
       const empty=element('div','empty',ko.noResult)
       empty.append(button(ko.searchAll,()=>{search.value='';category='all';filter()}))
       $('#catalog').append(empty)
@@ -168,30 +167,16 @@ export function editor(s:Studio,refreshRooms:()=>void){
     commit({...layout,reversed:!layout.reversed},selectedId)
     toast(layout.reversed?ko.reversed:ko.original)
   }
-  function example(title:string,description:string,kind?:'round'|'six'){
+  function example(title:string,description:string,next:Layout){
     confirmAction(title,description,()=>{
-      commit(initial(kind));s.focus(s.mode==='inside'?'kitchen':'all');refreshRooms()
-      toast(kind==='six'?ko.sixReady:ko.filled)
+      const dune=next.items.find(i=>i.kind==='dune1800')
+      commit(next,dune?.id);s.focus(dune||s.mode==='inside'?'kitchen':'all');refreshRooms()
+      toast(ko.filled)
     })
   }
-  $('#reset').onclick=()=>example(ko.reset,ko.resetDesc)
-  $('#round').onclick=()=>example(ko.kinds.dining,ko.roundDesc,'round')
-  $('#alternate').onclick=()=>example(ko.sixSeats,ko.sixDesc,'six')
-  for(const kind of dunes){
-    $('#example-'+kind).onclick=()=>confirmAction(ko.kinds[kind],ko.duneDesc,()=>{
-      const next=initial(kind,630)
-      commit(next,next.items.find(i=>i.kind===kind)?.id)
-      s.focus('kitchen');refreshRooms()
-    })
-    $('#swap-'+kind).onclick=()=>{
-      const i=current()!
-      const angle=i.kind==='dining'?90:i.angle
-      const next=item(kind,i.id,i.x,i.z,angle,{name:i.name})
-      if(islandGap(i)===0)next.z+=plan.fixed.island[3]-extent(next)[1]
-      if(dunes.some(k=>k===i.kind))next.color=i.color
-      change(next)
-    }
-  }
+  $('#reset').onclick=()=>example(ko.reset,ko.resetDesc,initial())
+  $('#dune-island').onclick=()=>example(ko.kinds.dune1800,ko.duneIslandDesc,initial('dune1800'))
+  $('#example-dune').onclick=()=>example(ko.kinds.dune1800,ko.duneDesc,initial('dune1800',630))
   $('#clear').onclick=()=>confirmAction(ko.clear,ko.clearDesc,()=>{
     commit({...layout,items:[]});toast(ko.cleared)
   })
@@ -199,16 +184,24 @@ export function editor(s:Studio,refreshRooms:()=>void){
 
   function inspect(i:Item){
     const room=location(i)
-    const showDune=i.kind==='dining'||i.kind==='table'||dunes.some(kind=>i.kind===kind)
-    $('#dune').hidden=!showDune
-    if(showDune){
-      for(const kind of dunes){
-        const [,w,d,h]=products[kind]
-        $('#swap-'+kind).setAttribute('aria-pressed',String(i.kind===kind&&i.w===w&&i.d===d&&i.h===h))
-      }
+    const group=catalog.find(kinds=>kinds.includes(i.kind))
+    const optionsRow=$('#size-options')
+    optionsRow.replaceChildren()
+    $('#variants').hidden=!group||group.length===1
+    if(group&&group.length>1){
       const gap=islandGap(i)
-      $('#dune-anchor').textContent=gap===0?ko.keepContact:ko.sameCenter
       $('#island-gap').textContent=gap===undefined?'':ko.island+' '+fmt(gap)+' mm'
+      for(const kind of group){
+        const [,w,d,h]=products[kind]
+        const option=button(fmt(w),()=>{
+          const next={...i,kind,w,d,h}
+          if(gap===0)next.z+=plan.fixed.island[3]-extent(next)[1]
+          change(next)
+        })
+        option.dataset.kind=kind
+        option.setAttribute('aria-pressed',String(i.kind===kind&&i.w===w&&i.d===d&&i.h===h))
+        optionsRow.append(option)
+      }
     }
     $<HTMLImageElement>('#edit-image').src=previews[i.kind]
     $('#location').textContent=ko.rooms[room]

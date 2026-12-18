@@ -3,10 +3,11 @@ import {reflections} from './reflections.ts'
 import {indirectLight} from './indirect.ts'
 import {ambientOcclusion,develop,setup} from './renderer.ts'
 import {architecture, ground, type Cut} from './architecture.ts'
-import {center, dunes, flipX, roomAt, roomKeys, plan, houseWidth,type Item,type Layout,type Room,type Space} from './model.ts'
+import {center, diningTables, flipX, roomAt, roomKeys, plan, houseWidth,type Item,type Layout,type Room,type Space} from './model.ts'
 import {furniture,place} from './furniture.ts'
 import {lightDate,lights} from './lighting.ts'
 import {freeGeometry} from './geometry.ts'
+import {PhotoMode} from './photo.ts'
 
 export type Mode='model'|'plan'|'inside'
 export type Point={x:number,z:number}
@@ -44,6 +45,7 @@ export class Studio {
   width=0
   height=0
   onRender=()=>{}
+  photo=new PhotoMode()
   private mat=ground()
   private updateWalls:(cut:Cut)=>void
   private updateLights:ReturnType<typeof lights>
@@ -54,7 +56,7 @@ export class Studio {
   private contactDirty=true
   private frame=0
   private tweener=0
-  private duneInKitchen=false
+  private diningTableInKitchen=false
   private get cam(){return this.mode==='inside'?this.eye:this.camera}
 
   constructor(canvas:HTMLCanvasElement) {
@@ -84,7 +86,9 @@ export class Studio {
     this.draw()
   }
   sync(layout:Layout) {
-    this.duneInKitchen=layout.items.some(i=>dunes.some(k=>k===i.kind)&&roomAt(i.x,i.z)==='kitchen')
+    this.photo.geometryDirty=true
+    this.diningTableInKitchen=layout.items.some(i=>
+      diningTables.some(k=>k===i.kind)&&roomAt(i.x,i.z)==='kitchen')
     const changed=this.reversed!==layout.reversed
     this.reversed=layout.reversed
     this.root.position.x=this.reversed?houseWidth/1000:0
@@ -109,6 +113,7 @@ export class Studio {
     this.lighting()
   }
   move(i:Item) {
+    this.photo.geometryDirty=true
     const group=this.models.get(i.id)?.group
     if(group)place(group,i)
     this.contactDirty=true
@@ -116,6 +121,7 @@ export class Studio {
     this.draw()
   }
   lighting(){
+    this.photo.lightDirty=true
     const {uniforms}=this.indirect
     uniforms.uInside.value=Number(this.mode==='inside')
     uniforms.uMirror.value=Number(this.reversed)
@@ -133,6 +139,7 @@ export class Studio {
     this.draw()
   }
   setMode(mode:Mode){
+    if(mode!=='inside')this.photo.reset(false)
     this.mode=mode
     this.contactDirty=true
     this.mat.visible=mode!=='inside'
@@ -155,7 +162,7 @@ export class Studio {
     if(this.mode==='inside'){
       if(space==='all')space='living'
       // 긴 상판과 라운지체어 사이가 함께 보이도록 주방 옆 통로에서 바라본다.
-      const diningView=space==='kitchen'&&this.duneInKitchen
+      const diningView=space==='kitchen'&&this.diningTableInKitchen
       const [x,z,x2,z2]=diningView?[6490,5310,8280,4210]:eyePoints[space]
       this.eye.position.set(this.worldX(x),diningView?1.41:1.29,z/1000)
       this.yaw=Math.atan2(this.worldX(x)-this.worldX(x2),(z-z2)/1000)
@@ -274,6 +281,7 @@ export class Studio {
   }
   draw(){
     if(this.frame)return
+    if(this.photo.enabled)this.photo.reset()
     this.frame=requestAnimationFrame(()=>{this.frame=0;this.render()})
   }
   render(){
@@ -292,8 +300,10 @@ export class Studio {
     if(ao){
       ao.configuration.aoRadius=this.mode==='inside'?.422:this.mode==='plan'?.35:.64
       ao.configuration.intensity=this.mode==='inside'?3.38:this.mode==='plan'?2.58:4.12
-      if(this.mode==='inside')this.develop(ao)
-      else ao.render(this.renderer)
+      if(this.mode==='inside'){
+        const guide=this.develop(ao)
+        this.photo.start(this.renderer,this.scene,this.eye,guide,ao.beautyRenderTarget.depthTexture!)
+      }else ao.render(this.renderer)
     }else this.renderer.render(this.scene,this.cam)
     this.onRender()
   }

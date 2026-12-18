@@ -37,11 +37,9 @@
           <button id="export"><i data-icon="FileJson"></i>배치 파일 저장 <small>JSON</small></button>
           <button id="import"><i data-icon="FolderOpen"></i>배치 불러오기</button>
           <hr>
-          <button id="reset"><i data-icon="RefreshCcw"></i>듄 1800 밀착 <small>기본 배치</small></button>
-          <button id="round"><i data-icon="CookingPot"></i>4인 원형 식탁 <small>비교 예시</small></button>
-          <button id="alternate"><i data-icon="Sofa"></i>6인 식탁과 긴 소파 <small>비교 예시</small></button>
-          <button id="example-dune1800"><i data-icon="CookingPot"></i>듄 월넛 1800 <small>간격 630 mm</small></button>
-          <button id="example-dune2000"><i data-icon="CookingPot"></i>듄 월넛 2000 <small>간격 630 mm</small></button>
+          <button id="reset"><i data-icon="RefreshCcw"></i>오스비 1800 밀착 <small>기본 배치</small></button>
+          <button id="dune-island"><i data-icon="CookingPot"></i>듄 1800 밀착 <small>비교 예시</small></button>
+          <button id="example-dune"><i data-icon="CookingPot"></i>듄 1800 <small>간격 630 mm</small></button>
           <button id="clear"><i data-icon="Eraser"></i>가구 모두 비우기</button>
           <input id="upload" type="file" accept=".json,application/json" hidden>
         </div>
@@ -62,6 +60,8 @@
           <div id="room-menu" class="popup" hidden></div>
         </div>
         <div class="top-right">
+          <button id="photo" class="glass" aria-pressed="false" aria-label="실사 모드" aria-describedby="photo-state" title="시점을 멈추면 레이 트레이싱으로 빛과 반사를 계산합니다"><i data-icon="Aperture"></i>실사 모드<span id="photo-state" hidden></span></button>
+          <button id="photo-save" class="glass square" aria-label="실사 이미지 저장" title="실사 이미지 저장 (PNG)" hidden><i data-icon="FileImage"></i></button>
           <div class="float">
             <button id="time" class="glass" data-pop="time-menu" aria-expanded="false" aria-label="남서향 채광 설정"><i data-icon="Sun"></i><span id="orientation">남서향</span><b>14:30</b><i data-icon="ChevronDown"></i></button>
             <div class="popup" id="time-menu" hidden>
@@ -126,7 +126,7 @@
       <div id="browse">
         <div class="tabs">
           <button class="active" data-tab="catalog">가구 추가</button>
-          <button data-tab="placed">배치한 가구 <b id="count">28</b></button>
+          <button data-tab="placed">배치한 가구 <b id="count">0</b></button>
           <button id="collapse" class="square" title="가구 패널 접기" aria-label="가구 패널 접기"><i data-icon="PanelRightClose"></i></button>
         </div>
         <div class="filters">
@@ -143,12 +143,9 @@
         </div>
         <div class="edit-preview"><img id="edit-image" alt=""><span id="location"></span></div>
         <label class="name"><input maxlength="32" aria-label="가구 이름" id="name" placeholder="가구 이름"><i data-icon="Pencil"></i></label>
-        <div id="dune" class="section" hidden>
-          <div class="row"><strong id="dune-anchor"></strong><small id="island-gap"></small></div>
-          <div class="btn-pair">
-            <button id="swap-dune1800">듄 1,800</button>
-            <button id="swap-dune2000">듄 2,000</button>
-          </div>
+        <div id="variants" class="section" hidden>
+          <div class="row"><strong>제품 사이즈 (mm)</strong><small id="island-gap"></small></div>
+          <div class="btn-pair" id="size-options"></div>
         </div>
         <form id="dimensions">
           <div class="row"><strong>크기</strong><small>단위 mm</small></div>

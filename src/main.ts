@@ -27,6 +27,20 @@ async function start(){
   await loadSurfaces()
   const home=$('#home'),canvas=$<HTMLCanvasElement>('#scene')
   const s=new Studio(canvas)
+  const photo=$('#photo'),progress=$('#photo-state')
+  s.photo.onChange=percent=>{
+    photo.setAttribute('aria-pressed',String(percent!==null))
+    progress.hidden=percent===null
+    progress.textContent=percent===null?'':percent===100?ko.photoDone:percent?percent+'%':ko.photoWait
+    $('#photo-save').hidden=!percent
+    $<HTMLButtonElement>('#capture').disabled=percent===0
+  }
+  s.photo.onError=()=>{toast(ko.photoError);s.draw()}
+  photo.onclick=()=>{
+    if(!s.renderer.extensions.has('EXT_color_buffer_float'))return toast(ko.photoError)
+    s.photo.reset(!s.photo.enabled)
+    s.draw()
+  }
   const edit=editor(s,refreshRooms)
   const {interaction}=edit
   const labels={model:false,plan:true,inside:false}
@@ -143,7 +157,7 @@ async function start(){
     }
   })
   new ResizeObserver(()=>s.resize()).observe($('#stage'))
-  canvas.addEventListener('webglcontextlost',()=>toast(ko.lost))
+  canvas.addEventListener('webglcontextlost',()=>{s.photo.reset(false);toast(ko.lost)})
   mode('model')
   s.render()
   $('#loading').hidden=true

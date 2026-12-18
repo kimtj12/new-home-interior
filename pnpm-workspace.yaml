@@ -5,3 +5,7 @@ minimumReleaseAgeExclude:
 
 allowBuilds:
   esbuild: false
+
+patchedDependencies:
+  # 벽·천장의 얼룩을 줄이기 위해 픽셀마다 독립적인 PCG 표본을 사용한다.
+  three-gpu-pathtracer@0.0.24: patches/three-gpu-pathtracer@0.0.24.patch

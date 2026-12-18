@@ -2,6 +2,8 @@ import * as T from 'three'
 import {black, bronze, chrome, fabric, finish, shade, walnut} from './materials.ts'
 import {box, group, mesh, oval, rod, cylinder, tube, ring, books, paletteBooks, vase, monitor, plant, pillow, combine} from './geometry.ts'
 import {products,radians,type Item} from './model.ts'
+import {weatherLegs,weatherChair} from './weather.ts'
+import {osbySeat,osbyTable} from './osby.ts'
 
 function sofa(g:T.Group,c:string){
   const mat=fabric(c), lower=fabric(shade(c,.78))
@@ -73,9 +75,8 @@ function swivel(g:T.Group,c:string){
     box(g,dark,.064,.037,.272,s*.26,.632,-.024,.018)
   }
 }
-function dune(g:T.Group,c:string,width:number){
-  const wood=walnut(c)
-  // 직선 구간만 늘려 두 규격 모두 끝 반지름 450 mm와 세라믹 두께 9 mm를 유지한다.
+function ceramicTop(g:T.Group,wood:T.Material,width:number){
+  // 직선 구간만 늘려 모든 규격에서 끝 반지름 450 mm와 세라믹 두께 9 mm를 유지한다.
   const x=width/2-.45
   function slab(radius:number,thickness:number){
     const shape=new T.Shape()
@@ -93,6 +94,10 @@ function dune(g:T.Group,c:string,width:number){
   }
   base.computeVertexNormals()
   mesh(g,base,wood,0,.718)
+}
+function dune(g:T.Group,c:string,width:number){
+  const wood=walnut(c)
+  ceramicTop(g,wood,width)
 
   // 프레임 내경은 전체 길이에서 520 mm를 뺀 값이다. 판재 곡선은 제품 사진 기준.
   for(const side of [-1,1]){
@@ -211,6 +216,54 @@ function shelves(g:T.Group,c:string){
     paletteBooks(g,.386,.084+.345*k,0,5)
   }
 }
+function trofast(g:T.Group,c:string){
+  const pine=finish(c,'wood',.55),plastic=finish('#ffffff','',.39)
+  for(const y of [.009,.521])box(g,pine,.894,.018,.44,0,y,0,.002)
+  for(const y of [.037,.493])for(const z of [-.211,.211])box(g,pine,.894,.038,.018,0,y,z,.002)
+  // 측판과 칸막이에 수납함 테두리가 들어갈 홈을 세 줄 남긴다.
+  for(const x of [-.456,-.152,.152,.456]){
+    const outer=Math.abs(x)>.4
+    let bottom=outer?0:.018
+    for(const top of [.175,.305,.435,outer?.53:.512]){
+      box(g,pine,.018,.44,top-bottom,x,(top+bottom)/2,0,.001).rotation.x=Math.PI/2
+      if(top<.5)box(g,pine,outer?.01:.003,.016,.44,outer?x+Math.sign(x)*.004:x,top+.008,0)
+      bottom=top+.016
+    }
+  }
+  function rounded(x:number,z:number,r:number){
+    const path=new T.Shape()
+    for(let i=0;i<4;i++){
+      const a=i*Math.PI/2
+      path.absarc((i===0||i===3?1:-1)*(x-r),(i<2?1:-1)*(z-r),r,a,a+Math.PI/2,false)
+    }
+    return path
+  }
+  function extrude(shape:T.Shape,depth:number){
+    return new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:6}).rotateX(-Math.PI/2)
+  }
+  // 수납함은 위가 열려 있고 바닥 쪽으로 좁아진다.
+  const lip=rounded(.15,.21,.014)
+  lip.holes.push(rounded(.134,.194,.04))
+  const rim=extrude(lip,.01)
+  const wall=rounded(.137,.197,.043)
+  const base=extrude(wall,.003)
+  wall.holes.push(rounded(.134,.194,.04))
+  for(const [top,height] of [[.448,.10],[.318,.23]]){
+    const body=extrude(wall,height-.01)
+    const pos=body.attributes.position
+    const scale=1-(height-.01)*.32
+    for(let j=0;j<pos.count;j++){
+      const taper=scale+pos.getY(j)*.32
+      pos.setXYZ(j,pos.getX(j)*taper,pos.getY(j),pos.getZ(j)*taper)
+    }
+    body.computeVertexNormals()
+    for(const x of [-.304,0,.304]){
+      mesh(g,body,plastic,x,top-height)
+      mesh(g,rim,plastic,x,top-.01)
+      mesh(g,base,plastic,x,top-height).scale.set(scale,1,scale)
+    }
+  }
+}
 function desk(g:T.Group,c:string){
   const m=walnut(c)
   for(const s of [-1,1]){
@@ -252,11 +305,22 @@ export function furniture(i:Item){
     case 'coffee':coffee(g,c);break
     case 'dining':case 'table':table(g,c,i.kind==='dining');break
     case 'dune1800':case 'dune2000':dune(g,c,products[i.kind][1]/1000);break
+    case 'osby1400':case 'osby1600':case 'osby1800':case 'osby2000':
+      osbyTable(g,c,products[i.kind][1]/1000);break
+    case 'osbychair':case 'osbybench1100':case 'osbybench1200':case 'osbybench1400':
+      osbySeat(g,c,products[i.kind][1]/1000,i.kind!=='osbychair');break
+    case 'weather1800':case 'weather2000':case 'weather2200':{
+      const width=products[i.kind][1]/1000,wood=walnut(c)
+      ceramicTop(g,wood,width)
+      weatherLegs(g,wood,width);break
+    }
+    case 'goldenchair':case 'amanchair':case 'solvchair':weatherChair(g,walnut(c),i.kind);break
     case 'chair':chair(g,c);break
     case 'swivel':swivel(g,c);break
     case 'bed':case 'single':bed(g,c,i.kind==='single');break
     case 'nightstand':nightstand(g,c);break
     case 'shelves':shelves(g,c);break
+    case 'trofast':trofast(g,c);break
     case 'desk':desk(g,c);break
     case 'media':media(g,c);break
     case 'wardrobe':storage(g,c,1.5,2.18,.605,4,1);break

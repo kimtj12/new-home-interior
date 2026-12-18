@@ -1,0 +1,61 @@
+{
+  "plan": "doan-adel-84b-expanded-base",
+  "items": [
+    {
+      "kind": "osby1800",
+      "id": "osby",
+      "x": 8270,
+      "z": 3420,
+      "angle": 90,
+      "w": 1800,
+      "d": 800,
+      "h": 745,
+      "color": "#d4a673"
+    },
+    {
+      "kind": "osbybench1400",
+      "id": "bench",
+      "x": 8955,
+      "z": 3420,
+      "angle": 90,
+      "w": 1400,
+      "d": 470,
+      "h": 760,
+      "color": "#d4a673"
+    },
+    {
+      "kind": "osbychair",
+      "id": "seat0",
+      "x": 7540,
+      "z": 2895,
+      "angle": 270,
+      "w": 480,
+      "d": 580,
+      "h": 770,
+      "color": "#d4a673"
+    },
+    {
+      "kind": "osbychair",
+      "id": "seat1",
+      "x": 7540,
+      "z": 3420,
+      "angle": 270,
+      "w": 480,
+      "d": 580,
+      "h": 770,
+      "color": "#d4a673"
+    },
+    {
+      "kind": "osbychair",
+      "id": "seat2",
+      "x": 7540,
+      "z": 3945,
+      "angle": 270,
+      "w": 480,
+      "d": 580,
+      "h": 770,
+      "color": "#d4a673"
+    }
+  ],
+  "reversed": true
+}

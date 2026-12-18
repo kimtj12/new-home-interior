@@ -91,7 +91,6 @@ function walls(g:T.Group,cut:Cut){
     picture(g,artwork(1),14.358,1.615,5.454,.569,.70,-Math.PI/2)
     picture(g,artwork(2),14.358,1.615,6.101,.569,.70,-Math.PI/2)
     picture(g,artwork(2),3.184,1.595,6.926,.789,.82,Math.PI/2)
-    picture(g,artwork(1),13.38,1.526,4.051,.849,.887)
     picture(g,artwork(2),4.226,1.506,5.432,.69,.59)
     picture(g,artwork(0),1.183,1.497,5.438,.621,.79)
     picture(g,artwork(1),4.031,1.48,5.172,.658,.71,Math.PI)

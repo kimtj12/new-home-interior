@@ -1,4 +1,4 @@
-import {createElement, Box, Armchair, PanelsTopLeft, Eye, Undo2, Redo2, BookOpen, Download, ChevronDown, CloudCheck, FileImage,
+import {createElement, Box, Aperture, Armchair, PanelsTopLeft, Eye, Undo2, Redo2, BookOpen, Download, ChevronDown, CloudCheck, FileImage,
   FileJson, FolderOpen, RefreshCcw, Eraser, Layers, Sun, Maximize, Minimize, Orbit, Hand, Ruler, Tags, PanelTop,
   FlipHorizontal2, Plus, Minus, Scan, ArrowLeft, ArrowUp, ArrowDown, ArrowRight, Sofa, PanelRightClose, Search, X,
   Pencil, RotateCcw, RotateCw, Copy, Trash2, BedDouble, CookingPot, Bath, WashingMachine, DoorOpen, SunDim,
@@ -10,7 +10,7 @@ import sources from '../docs/references/sources.json' with {type:'json'}
 declare const THUMBS:Record<Kind,string>
 declare const DRAWING:string
 
-export const icons={Box,Armchair,PanelsTopLeft,Eye,Undo2,Redo2,BookOpen,Download,ChevronDown,CloudCheck,FileImage,FileJson,FolderOpen,RefreshCcw,Eraser,Layers,Sun,Maximize,Minimize,Orbit,Hand,Ruler,Tags,PanelTop,FlipHorizontal2,Plus,Minus,Scan,ArrowLeft,ArrowUp,ArrowDown,ArrowRight,Sofa,PanelRightClose,Search,X,Pencil,RotateCcw,RotateCw,Copy,Trash2,BedDouble,CookingPot,Bath,WashingMachine,DoorOpen,SunDim,Sunset,Moon,ChevronRight,ArrowUpRight,Palette}
+export const icons={Box,Aperture,Armchair,PanelsTopLeft,Eye,Undo2,Redo2,BookOpen,Download,ChevronDown,CloudCheck,FileImage,FileJson,FolderOpen,RefreshCcw,Eraser,Layers,Sun,Maximize,Minimize,Orbit,Hand,Ruler,Tags,PanelTop,FlipHorizontal2,Plus,Minus,Scan,ArrowLeft,ArrowUp,ArrowDown,ArrowRight,Sofa,PanelRightClose,Search,X,Pencil,RotateCcw,RotateCw,Copy,Trash2,BedDouble,CookingPot,Bath,WashingMachine,DoorOpen,SunDim,Sunset,Moon,ChevronRight,ArrowUpRight,Palette}
 export const $=<T extends HTMLElement=HTMLElement>(q:string)=>document.querySelector<T>(q)!
 export const $$=(q:string)=>Array.from(document.querySelectorAll<HTMLElement>(q))
 export const input=(id:string)=>$<HTMLInputElement>('#'+id)
@@ -142,21 +142,45 @@ export function roomChooser(inside:boolean,current:Space,select:(key:Space)=>voi
   }
   $('#room span').textContent=ko.rooms[current]
 }
-export function renderCatalog(list:Kind[],add:(kind:Kind)=>void){
+export function renderCatalog(list:readonly (readonly Kind[])[],term:string,add:(kind:Kind)=>void){
   const cards=$('#catalog')
   cards.replaceChildren()
-  for(const kind of list){
-    const [,w,d]=products[kind]
-    const b=button('',()=>add(kind),'card')
-    b.dataset.kind=kind
-    const title=ko.kinds[kind]
-    b.setAttribute('aria-label',title+' '+ko.add)
+  for(const group of list){
+    const match=group.find(k=>ko.kinds[k].replaceAll(' ','').toLowerCase().includes(term)||k.includes(term))
+    if(!match)continue
+    let kind=match
+    const card=element('div','card')
+    const b=button('',()=>add(kind),'add-product')
+    const title=ko.kinds[kind].replace(/ \d+$/,'')
     const frame=element('span','product'),plus=element('span','add')
+    const image=imageEl(previews[kind])
+    function choose(next:Kind){
+      kind=next
+      image.src=previews[kind]
+      b.dataset.kind=kind
+      b.setAttribute('aria-label',ko.kinds[kind]+' '+ko.add)
+    }
+    choose(kind)
     plus.append(icon('Plus'))
-    frame.append(imageEl(previews[kind]),plus)
-    b.append(frame,element('strong','',title),element('small','',sizeText(w,d)))
-    cards.append(b)
+    frame.append(image,plus)
+    b.append(frame,element('strong','',title))
+    card.append(b)
+    if(group.length>1){
+      const select=element('select')
+      select.setAttribute('aria-label',title+' '+ko.productSize)
+      for(const k of group){
+        const [,w,d]=products[k]
+        select.add(new Option(sizeText(w,d),k,false,k===kind))
+      }
+      select.onchange=()=>choose(group[select.selectedIndex])
+      card.append(select)
+    }else{
+      const [,w,d]=products[kind]
+      b.append(element('small','',sizeText(w,d)))
+    }
+    cards.append(card)
   }
+  return cards.childElementCount
 }
 export function miniMap(current:Space,reversed:boolean){
   const rect=(r:number[],fill:string)=>'<rect x="'+r[0]+'" y="'+r[1]+'" width="'+(r[2]-r[0])+'" height="'+(r[3]-r[1])+'" fill="'+fill+'"/>'

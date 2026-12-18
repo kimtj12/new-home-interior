@@ -1,16 +1,24 @@
-import {plan,encode,initial,parseLayout,type Layout} from './model.ts'
+import {plan,encode,legacyExample,parseLayout,type Layout} from './model.ts'
 import {$,$$,input,toast,closePopups,confirmAction} from './ui.ts'
 import ko from './ko.json' with {type:'json'}
 import type {Studio} from './studio.ts'
 
-const storageKey=plan.id+'-v2'
+const storageKey=plan.id+'-v4'
 export function readDraft(){
   try{
     const draft=localStorage.getItem(storageKey)
     if(draft!==null)return parseLayout(JSON.parse(draft))
-    // 이전 버전에서 자동 저장된 원형 기본값만 새 배치로 바꾼다.
-    const old=parseLayout(JSON.parse(localStorage.getItem(plan.id+'-v1')??'null'))
-    if(old&&encode(old)!==encode(initial('round')))return old
+    // 원본은 이전 키에 보관하고, 예시에서 온 가구만 새 저장본에서 제외한다.
+    for(const version of [3,2,1]){
+      const raw=localStorage.getItem(plan.id+'-v'+version)
+      if(raw===null)continue
+      const old=parseLayout(JSON.parse(raw))
+      if(!old)return
+      const round=legacyExample('round')
+      if(version<3&&encode(old)===encode(version===1?round:legacyExample('dune1800')))return
+      const defaults=[...round.items,...legacyExample('six').items]
+      return {...old,items:old.items.filter(i=>i.name||!defaults.some(p=>p.id===i.id&&p.kind===i.kind))}
+    }
   }catch{return undefined}
 }
 export function storeDraft(layout:Layout){
@@ -26,7 +34,7 @@ function download(data:Blob,ext:string) {
   setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 }
 async function capture(s:Studio){
-  s.render()
+  if(!s.photo.present(s.renderer))s.render()
   const image=document.createElement('canvas')
   image.width=s.canvas.width;image.height=s.canvas.height
   const ctx=image.getContext('2d')!
@@ -66,7 +74,7 @@ async function capture(s:Studio){
   image.toBlob(blob=>{if(blob){download(blob,'png');toast(ko.saveImage)}})
 }
 export function fileActions(s:Studio,get:()=>Layout,load:(layout:Layout)=>void){
-  $('#capture').onclick=()=>{closePopups();void capture(s)}
+  $('#capture').onclick=$('#photo-save').onclick=()=>{closePopups();void capture(s)}
   $('#export').onclick=()=>{
     closePopups()
     download(new Blob([encode(get())],{type:'application/json'}),'json')

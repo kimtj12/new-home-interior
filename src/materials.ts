@@ -75,6 +75,26 @@ function woodGrain(){
     }
   })
 }
+// 애쉬의 넓은 성장륜을 기존 목재의 잔결 위에 겹친다.
+function ashGrain(wood:T.CanvasTexture){
+  const rng=random(3261)
+  return paper(1024,512,ctx=>{
+    ctx.drawImage(wood.image,0,0)
+    for(let j=-6;j<34;j++){
+      const y=j*18+rng()*6
+      ctx.beginPath()
+      for(let x=0;x<=1024;x+=2){
+        const bend=46*Math.exp(-(((x-470)/210)**2))*Math.sin(y/87)
+        ctx.lineTo(x,y+bend+6*Math.sin(x/115+y/40)+rng()*.8)
+      }
+      ctx.strokeStyle='rgba(134,77,30,.13)'
+      ctx.lineWidth=2+rng()*3
+      ctx.stroke()
+      ctx.lineWidth=.8
+      ctx.stroke()
+    }
+  })
+}
 function planks(img:HTMLImageElement){
   const rng=random(84)
   // 각 마루 조각에 원본 나뭇결의 다른 부분을 골라 수평으로 깐다.
@@ -171,9 +191,20 @@ export async function loadSurfaces(){
   maps.scenery=new T.Texture(scenery)
   maps.wall.repeat.set(15,7)
   maps.ceiling.repeat.set(18,16)
-  maps.wood=woodGrain();maps.linen=weave(51);maps.rug=rugPattern()
+  const wood=woodGrain()
+  maps.wood=wood;maps.ash=ashGrain(wood)
+  maps.linen=weave(51);maps.rug=rugPattern()
   maps.linen.repeat.set(3,3)
-  for(const key of ['wood','linen','wall','oak','rug']){
+  maps.leather=paper(256,256,ctx=>{
+    const rng=random(3261),img=ctx.createImageData(256,256)
+    for(let i=0;i<img.data.length;i+=4){
+      img.data.fill(255-14*rng(),i,i+3)
+      img.data[i+3]=255
+    }
+    ctx.putImageData(img,0,0)
+  })
+  maps.leather.repeat.set(4,4)
+  for(const key of ['wood','ash','linen','wall','oak','rug','leather']){
     const bump=maps[key].clone()
     bump.colorSpace=T.NoColorSpace
     normalMaps[key]=bump

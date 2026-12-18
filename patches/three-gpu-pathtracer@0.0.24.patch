@@ -1,0 +1,13 @@
+diff --git a/src/materials/pathtracing/PhysicalPathTracingMaterial.js b/src/materials/pathtracing/PhysicalPathTracingMaterial.js
+index 1794015eeb804de9e8b813500a27c1fac4d8caea..d8114baa192e0fcbbf71147118b4a528007e2041 100644
+--- a/src/materials/pathtracing/PhysicalPathTracingMaterial.js
++++ b/src/materials/pathtracing/PhysicalPathTracingMaterial.js
+@@ -53,7 +53,7 @@ export class PhysicalPathTracingMaterial extends MaterialBase {
+ 				// 0 = PCG
+ 				// 1 = Sobol
+ 				// 2 = Stratified List
+-				RANDOM_TYPE: 2,
++				RANDOM_TYPE: 0,
+ 
+ 				// 0 = Perspective
+ 				// 1 = Orthographic
